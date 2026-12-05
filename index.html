@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía Interactiva - Investigación Cualitativa (Estilo Genially)</title>
+<style>
+  :root {
+    --primary: #0a2540;
+    --secondary: #00a8b5;
+    --accent: #ff6b6b;
+    --gold: #f59e0b;
+    --bg: #f0f4f8;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Barra Superior estilo Genially */
+  .genially-topbar {
+    background: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .genially-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .badge-ucv {
+    background: var(--secondary);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-top {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-top:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-2px);
+  }
+
+  .btn-pulse {
+    animation: pulseAnim 2s infinite;
+  }
+
+  @keyframes pulseAnim {
+    0% { box-shadow: 0 0 0 0 rgba(0, 168, 181, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 168, 181, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 168, 181, 0); }
+  }
+
+  /* Contenedor Lienzo */
+  .canvas {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px 60px;
+  }
+
+  /* Portada / Encabezado */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, #164e63 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(10, 37, 64, 0.2);
+    margin-bottom: 35px;
+    animation: fadeInDown 0.8s ease;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    max-width: 750px;
+    margin: 0 auto 25px;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn-action {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 168, 181, 0.4);
+  }
+
+  .btn-action:hover {
+    transform: scale(1.05);
+    background: #008c99;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: white;
+    color: var(--primary);
+  }
+
+  /* Pestañas de recorrido no lineal */
+  .tabs-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: white;
+    border: 2px solid #cbd5e1;
+    color: var(--text);
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-size: 0.95rem;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .section-panel {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .section-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Grid de Tarjetas */
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    border-top: 5px solid var(--secondary);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #e0f7fa;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-bottom: 18px;
+  }
+
+  /* Botones interactivos internos */
+  .card-tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+  }
+
+  .chip-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .chip-btn:hover {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+  }
+
+  /* Tooltip al pasar el ratón (Etiqueta estilo Genially) */
+  .tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .tooltip-box {
+    visibility: hidden;
+    width: 260px;
+    background-color: var(--primary);
+    color: #fff;
+    text-align: left;
+    border-radius: 10px;
+    padding: 12px;
+    position: absolute;
+    z-index: 50;
+    bottom: 130%;
+    left: 50%;
+    margin-left: -130px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 0.82rem;
+    font-weight: normal;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    pointer-events: none;
+  }
+
+  .tooltip-box::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--primary) transparent transparent transparent;
+  }
+
+  .tooltip-wrapper:hover .tooltip-box {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Matriz Relacional Interactiva */
+  .matrix-box {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+
+  .matrix-selector {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .matrix-pill {
+    padding: 10px 18px;
+    border-radius: 25px;
+    border: 2px solid var(--secondary);
+    background: white;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .matrix-pill.active, .matrix-pill:hover {
+    background: var(--secondary);
+    color: white;
+  }
+
+  .matrix-result {
+    background: #f8fafc;
+    border-left: 5px solid var(--primary);
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  /* Quiz / Reto Andragógico */
+  .quiz-container {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .quiz-question {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .quiz-opt {
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+  }
+
+  .quiz-opt:hover {
+    background: #e0f2fe;
+    border-color: var(--secondary);
+  }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .feedback.correct {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    display: block;
+  }
+
+  .feedback.incorrect {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    display: block;
+  }
+
+  /* Ventana Emergente (Modal estilo Genially) */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10, 37, 64, 0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-overlay.open {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .modal-card {
+    background: white;
+    border-radius: 18px;
+    max-width: 620px;
+    width: 100%;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-top: 6px solid var(--secondary);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    background: #f1f5f9;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .modal-close:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  .modal-tag {
+    display: inline-block;
+    background: #e0f7fa;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .modal-card h2 {
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+  }
+
+  .modal-body p {
+    margin-bottom: 12px;
+    color: #334155;
+    font-size: 0.96rem;
+  }
+
+  .example-box {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid #cbd5e1;
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Barra Superior Interactiva -->
+  <header class="genially-topbar">
+    <div class="genially-brand">
+      <span>🎓 UCV · Segunda Especialidad</span>
+      <span class="badge-ucv">Infografía Interactiva</span>
+    </div>
+    <div class="nav-controls">
+      <button class="btn-top btn-pulse" onclick="openModal('proposito')">🎯 Propósito Formativo</button>
+      <button class="btn-top" onclick="openModal('guia')">🧭 Guía de Uso</button>
+      <button class="btn-top" onclick="openModal('referencias')">📚 Fuentes APA 7</button>
+    </div>
+  </header>
+
+  <main class="canvas">
+    <!-- Hero / Portada -->
+    <section class="hero">
+      <h1>Métodos y Técnicas de la Investigación Cualitativa</h1>
+      <p>Experiencia Curricular: Investigación Cualitativa Aplicada desde la Metodología E-learning · Docente: Mgtr. Fiorella Gaby Fuster Guillen</p>
+      <div class="hero-actions">
+        <button class="btn-action" onclick="switchTab('metodos')">Explorar los 5 Métodos 🔍</button>
+        <button class="btn-outline" onclick="switchTab('reto')">Resolver Reto Andragógico 🧠</button>
+      </div>
+    </section>
+
+    <!-- Navegación No Lineal (Pestañas estilo Genially) -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" id="btn-metodos" onclick="switchTab('metodos')">1. Métodos Cualitativos</button>
+      <button class="tab-btn" id="btn-tecnicas" onclick="switchTab('tecnicas')">2. Técnicas de Recolección</button>
+      <button class="tab-btn" id="btn-relacion" onclick="switchTab('relacion')">3. Relación Método – Técnica</button>
+      <button class="tab-btn" id="btn-reto" onclick="switchTab('reto')">4. Transferencia Práctica</button>
+    </nav>
+
+    <!-- PANEL 1: MÉTODOS -->
+    <section id="tab-metodos" class="section-panel active">
+      <div class="grid-cards">
+        <!-- Método 1 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon">👁️</div>
+            <h3>Fenomenológico</h3>
+          </div>
+          <p>Comprende el significado profundo de las experiencias vividas por los individuos respecto a un fenómeno común.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('fenomenologia')">+ Ver Definición y Propósito</button>
+            <div class="tooltip-wrapper">
+              <button class="chip-btn">💡 Ejemplo E-learning</button>
+              <div class="tooltip-box">
+                <strong>Aplicación real:</strong> Analizar cómo perciben los docentes universitarios el estrés tecnológico al migrar a entornos virtuales.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Método 2 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon">🌐</div>
+            <h3>Etnográfico</h3>
+          </div>
+          <p>Describe e interpreta patrones culturales, creencias, valores y prácticas compartidas por un grupo o comunidad.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('etnografia')">+ Ver Definición y Propósito</button>
+            <div class="tooltip-wrapper">
+              <button class="chip-btn">💡 Ejemplo E-learning</button>
+              <div class="tooltip-box">
+                <strong>Aplicación real (Netnografía):</strong> Observar códigos de comunicación y normas de convivencia en foros de posgrado.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Método 3 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon">🔎</div>
+            <h3>Estudio de Caso</h3>
+          </div>
+          <p>Analiza de forma intensiva y holística una unidad específica (persona, aula, programa o institución) en su contexto real.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('caso')">+ Ver Definición y Propósito</button>
+            <div class="tooltip-wrapper">
+              <button class="chip-btn">💡 Ejemplo E-learning</button>
+              <div class="tooltip-box">
+                <strong>Aplicación real:</strong> Evaluar la implementación de una estrategia de gamificación en una asignatura de la UCV.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Método 4 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon">🧩</div>
+            <h3>Teoría Fundamentada</h3>
+          </div>
+          <p>Genera una teoría explicativa o modelo conceptual directamente a partir de los datos empíricos recopilados.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('teoria')">+ Ver Definición y Propósito</button>
+            <div class="tooltip-wrapper">
+              <button class="chip-btn">💡 Ejemplo E-learning</button>
+              <div class="tooltip-box">
+                <strong>Aplicación real:</strong> Construir un modelo sobre cómo los estudiantes adultos autorregulan su tiempo en cursos virtuales.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Método 5 -->
+        <article class="card">
+          <div class="card-header">
+            <div class="card-icon">🔄</div>
+            <h3>Investigación-Acción</h3>
+          </div>
+          <p>Resuelve problemas prácticos cotidianos y transforma las prácticas educativas mediante ciclos de reflexión y acción.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('accion')">+ Ver Definición y Propósito</button>
+            <div class="tooltip-wrapper">
+              <button class="chip-btn">💡 Ejemplo E-learning</button>
+              <div class="tooltip-box">
+                <strong>Aplicación real:</strong> Diseñar, aplicar y rediseñar rúbricas interactivas para reducir la deserción en un taller virtual.
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 2: TÉCNICAS -->
+    <section id="tab-tecnicas" class="section-panel">
+      <div class="grid-cards">
+        <article class="card" style="border-top-color: var(--primary);">
+          <div class="card-header">
+            <div class="card-icon">🎙️</div>
+            <h3>Entrevista</h3>
+          </div>
+          <p>Conversación planificada (estructurada, semiestructurada o abierta) para acceder a discursos profundos y significados subjetivos.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('tec_entrevista')">+ Ver Protocolo y Uso</button>
+          </div>
+        </article>
+
+        <article class="card" style="border-top-color: var(--primary);">
+          <div class="card-header">
+            <div class="card-icon">📋</div>
+            <h3>Observación</h3>
+          </div>
+          <p>Registro sistemático y deliberado de conductas, interacciones y dinámicas en el entorno natural o virtual.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('tec_observacion')">+ Ver Protocolo y Uso</button>
+          </div>
+        </article>
+
+        <article class="card" style="border-top-color: var(--primary);">
+          <div class="card-header">
+            <div class="card-icon">👥</div>
+            <h3>Grupos Focales</h3>
+          </div>
+          <p>Entrevista grupal moderada (6 a 10 participantes) que aprovecha la interacción social para explorar consensos y disensos.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('tec_focales')">+ Ver Protocolo y Uso</button>
+          </div>
+        </article>
+
+        <article class="card" style="border-top-color: var(--primary);">
+          <div class="card-header">
+            <div class="card-icon">📂</div>
+            <h3>Análisis Documental</h3>
+          </div>
+          <p>Revisión crítica e interpretativa de textos, registros académicos, normativas, grabaciones o producciones digitales.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('tec_documental')">+ Ver Protocolo y Uso</button>
+          </div>
+        </article>
+
+        <article class="card" style="border-top-color: var(--primary);">
+          <div class="card-header">
+            <div class="card-icon">📓</div>
+            <h3>Diario de Campo</h3>
+          </div>
+          <p>Instrumento narrativo continuo donde el investigador sistematiza hechos observados, reflexiones e interpretaciones iniciales.</p>
+          <div class="card-tools">
+            <button class="chip-btn" onclick="openModal('tec_diario')">+ Ver Protocolo y Uso</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 3: RELACIÓN MÉTODO - TÉCNICA -->
+    <section id="tab-relacion" class="section-panel">
+      <div class="matrix-box">
+        <h2 style="color: var(--primary); margin-bottom: 10px;">🔗 Selector Interactivo: ¿Qué técnica elegir según el método?</h2>
+        <p style="margin-bottom: 18px; color: #475569;">Haz clic en cada método para visualizar su propósito investigativo y las técnicas de recolección más pertinentes:</p>
+        
+        <div class="matrix-selector">
+          <button class="matrix-pill active" onclick="showRelation('fenom', this)">Fenomenológico</button>
+          <button class="matrix-pill" onclick="showRelation('etno', this)">Etnográfico</button>
+          <button class="matrix-pill" onclick="showRelation('caso', this)">Estudio de Caso</button>
+          <button class="matrix-pill" onclick="showRelation('teoria', this)">Teoría Fundamentada</button>
+          <button class="matrix-pill" onclick="showRelation('accion', this)">Investigación-Acción</button>
+        </div>
+
+        <div class="matrix-result" id="relation-display">
+          <h3 style="color: var(--primary); margin-bottom: 8px;">Método Fenomenológico</h3>
+          <p><strong>Propósito Investigativo:</strong> Describir la esencia de las experiencias vividas por varios individuos sobre un concepto o fenómeno.</p>
+          <p><strong>Técnicas Principales:</strong> Entrevista en profundidad (semiestructurada o abierta) y grupos focales.</p>
+          <p><strong>Instrumentos Sugeridos:</strong> Guía de entrevista abierta, grabación de audio/video y notas de reflexión fenomenológica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: RETO ANDRAGÓGICO -->
+    <section id="tab-reto" class="section-panel">
+      <div class="quiz-container">
+        <h2 style="color: var(--primary); margin-bottom: 8px;">🧠 Autoevaluación Andragógica: Transferencia a la Práctica</h2>
+        <p style="color: #475569; margin-bottom: 24px;">Selecciona la alternativa que mejor responda a cada escenario de investigación educativa:</p>
+
+        <!-- Pregunta 1 -->
+        <div class="quiz-question">
+          <p><strong>Caso 1:</strong> Un investigador desea comprender cómo experimentaron emocional y académicamente los docentes adultos su primera experiencia enseñando en aulas híbridas. ¿Qué combinación metodológica es la más coherente?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkAnswer(this, false, 'fb1')">A) Método Etnográfico + Análisis Documental de sílabos.</button>
+            <button class="quiz-opt" onclick="checkAnswer(this, true, 'fb1')">B) Método Fenomenológico + Entrevista en profundidad.</button>
+            <button class="quiz-opt" onclick="checkAnswer(this, false, 'fb1')">C) Teoría Fundamentada + Observación no participante.</button>
+          </div>
+          <div id="fb1" class="feedback"></div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="quiz-question" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+          <p><strong>Caso 2:</strong> Una docente detecta baja participación en sus sesiones síncronas e implementa una estrategia de aprendizaje basado en retos, evaluando y ajustando su práctica ciclo tras ciclo junto a sus estudiantes. ¿Qué método aplica?</p>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkAnswer(this, false, 'fb2')">A) Estudio de Caso intrínseco.</button>
+            <button class="quiz-opt" onclick="checkAnswer(this, false, 'fb2')">B) Método Etnográfico descriptivo.</button>
+            <button class="quiz-opt" onclick="checkAnswer(this, true, 'fb2')">C) Investigación-Acción apoyada en Diario de Campo y Grupos Focales.</button>
+          </div>
+          <div id="fb2" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Universidad César Vallejo · Segunda Especialidad en Didáctica de la Investigación en Entornos Virtuales · 2026 - 2
+  </footer>
+
+  <!-- MODAL / VENTANA EMERGENTE -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="modal-tag" id="modalTag">Detalle Conceptual</span>
+      <h2 id="modalTitle">Título</h2>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<script>
+  const modalData = {
+    proposito: {
+      tag: "Propósito Formativo",
+      title: "Objetivo de la Infografía Interactiva",
+      body: `<p>Explicar de manera clara, jerarquizada e interactiva los principales <strong>métodos y técnicas de la investigación cualitativa</strong>, promoviendo el aprendizaje autónomo y crítico del estudiante adulto.</p>
+             <p>A través de ejemplos contextualizados en entornos virtuales (e-learning), se busca facilitar la transferencia del conocimiento teórico hacia el diseño de investigaciones educativas reales (Hernández-Sampieri y Mendoza, 2023).</p>`
+    },
+    guia: {
+      tag: "Instrucciones de Navegación",
+      title: "¿Cómo explorar este recurso Genially?",
+      body: `<p><strong>1. Recorrido no lineal:</strong> Utiliza las pestañas superiores para alternar libremente entre Métodos, Técnicas, la Matriz Relacional y el Reto Práctico.</p>
+             <p><strong>2. Ventanas emergentes (+):</strong> Haz clic en los botones de cada tarjeta para profundizar en fundamentos y citas académicas.</p>
+             <p><strong>3. Etiquetas (Hover):</strong> Pasa el cursor sobre los botones de <em>Ejemplo E-learning</em> para visualizar aplicaciones inmediatas.</p>`
+    },
+    referencias: {
+      tag: "Fuentes Académicas (APA 7.ª ed.)",
+      title: "Referencias Bibliográficas",
+      body: `<p>• Creswell, J. W., y Poth, C. N. (2018). <em>Qualitative inquiry and research design: Choosing among five approaches</em> (4.ª ed.). SAGE Publications.</p>
+             <p>• Flick, U. (2018). <em>An introduction to qualitative research</em> (6.ª ed.). SAGE Publications.</p>
+             <p>• Hernández-Sampieri, R., y Mendoza, C. P. (2023). <em>Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta</em> (2.ª ed.). McGraw-Hill.</p>
+             <p>• Strauss, A., y Corbin, J. (2016). <em>Bases de la investigación cualitativa: Técnicas y procedimientos para desarrollar la teoría fundamentada</em>. Editorial Universidad de Antioquia.</p>
+             <p>• Yin, R. K. (2018). <em>Case study research and applications: Design and methods</em> (6.ª ed.). SAGE Publications.</p>`
+    },
+    fenomenologia: {
+      tag: "Método Cualitativo",
+      title: "Método Fenomenológico",
+      body: `<p><strong>Fundamento:</strong> Busca describir el significado común que tiene para varios individuos sus experiencias vividas frente a un concepto o fenómeno, suspendiendo los juicios previos del investigador (<em>epojé</em>) según Creswell y Poth (2018).</p>
+             <p><strong>Técnicas afines:</strong> Entrevista en profundidad y grupos focales.</p>
+             <div class="example-box"><strong>Transferencia Andragógica:</strong> Explorar las vivencias de docentes adultos al asumir roles de tutoría virtual por primera vez.</div>`
+    },
+    etnografia: {
+      tag: "Método Cualitativo",
+      title: "Método Etnográfico",
+      body: `<p><strong>Fundamento:</strong> Estudia de forma holística las creencias, valores, comportamientos y lenguaje de un grupo que comparte una cultura en su entorno natural o digital (Flick, 2018).</p>
+             <p><strong>Técnicas afines:</strong> Observación participante, diario de campo y análisis documental.</p>
+             <div class="example-box"><strong>Transferencia Andragógica:</strong> Analizar las dinámicas de colaboración y cultura digital dentro de una comunidad virtual de aprendizaje.</div>`
+    },
+    caso: {
+      tag: "Método Cualitativo",
+      title: "Estudio de Caso",
+      body: `<p><strong>Fundamento:</strong> Indagación empírica que investiga un fenómeno contemporáneo a profundidad dentro de su contexto real, empleando múltiples fuentes de evidencia para triangular datos (Yin, 2018).</p>
+             <p><strong>Técnicas afines:</strong> Entrevista semiestructurada, observación directa y análisis documental.</p>
+             <div class="example-box"><strong>Transferencia Andragógica:</strong> Evaluar integralmente el impacto de un aula invertida en una asignatura específica de posgrado.</div>`
+    },
+    teoria: {
+      tag: "Método Cualitativo",
+      title: "Teoría Fundamentada",
+      body: `<p><strong>Fundamento:</strong> Metodología sistemática que permite generar una teoría explicativa sobre un proceso o interacción social directamente desde los datos mediante codificación abierta, axial y selectiva (Strauss y Corbin, 2016).</p>
+             <p><strong>Técnicas afines:</strong> Entrevista en profundidad, grupos focales y memorandos analíticos.</p>
+             <div class="example-box"><strong>Transferencia Andragógica:</strong> Formular una teoría sobre los factores que sostienen la motivación intrínseca en estudiantes adultos virtuales.</div>`
+    },
+    accion: {
+      tag: "Método Cualitativo",
+      title: "Investigación-Acción",
+      body: `<p><strong>Fundamento:</strong> Combina la investigación sistemática con la intervención práctica en espirales cíclicas (planificar, actuar, observar y reflexionar) para mejorar una realidad social o educativa (Hernández-Sampieri y Mendoza, 2023).</p>
+             <p><strong>Técnicas afines:</strong> Diario de campo, observación participante y grupos focales.</p>
+             <div class="example-box"><strong>Transferencia Andragógica:</strong> Implementar y perfeccionar estrategias de retroalimentación formativa para reducir el abandono académico.</div>`
+    },
+    tec_entrevista: {
+      tag: "Técnica de Recolección",
+      title: "Entrevista Cualitativa",
+      body: `<p><strong>Definición:</strong> Diálogo flexible e íntimo entre investigador y participante orientado a construir significados respecto a un tema (Hernández-Sampieri y Mendoza, 2023).</p>
+             <p><strong>Recomendación práctica:</strong> Utilizar preguntas abiertas, neutrales y de seguimiento en videoconferencias grabadas con consentimiento informado.</p>`
+    },
+    tec_observacion: {
+      tag: "Técnica de Recolección",
+      title: "Observación Cualitativa",
+      body: `<p><strong>Definición:</strong> Implica adentrarse en profundidad en situaciones sociales o entornos virtuales manteniendo un papel activo y reflexión permanente sobre los detalles y las interacciones (Flick, 2018).</p>
+             <p><strong>Recomendación práctica:</strong> Emplear guías de observación abiertas que registren tanto la comunicación verbal como la no verbal.</p>`
+    },
+    tec_focales: {
+      tag: "Técnica de Recolección",
+      title: "Grupos Focales (Focus Groups)",
+      body: `<p><strong>Definición:</strong> Reunión de un grupo pequeño (6 a 10 personas) donde un moderador guía la conversación para analizar cómo los participantes construyen significados de manera colectiva.</p>
+             <p><strong>Recomendación práctica:</strong> Ideales en entornos e-learning mediante salas síncronas con dinámicas participativas.</p>`
+    },
+    tec_documental: {
+      tag: "Técnica de Recolección",
+      title: "Análisis Documental",
+      body: `<p><strong>Definición:</strong> Examen sistemático de documentos oficiales, registros, portafolios, foros académicos o materiales audiovisuales generados por los actores educativos.</p>
+             <p><strong>Recomendación práctica:</strong> Permite triangular información sin reactividad por parte de los participantes.</p>`
+    },
+    tec_diario: {
+      tag: "Técnica de Recolección",
+      title: "Diario de Campo",
+      body: `<p><strong>Definición:</strong> Bitácora personal del investigador donde se registran descripciones densas de lo observado, incidencias metodológicas e interpretaciones preliminares.</p>
+             <p><strong>Recomendación práctica:</strong> Separar en dos columnas los hechos objetivos observados de las reflexiones subjetivas del investigador.</p>`
+    }
+  };
+
+  const relations = {
+    fenom: {
+      title: "Método Fenomenológico",
+      proposito: "Comprender la esencia de las experiencias vividas por las personas frente a un fenómeno específico.",
+      tecnicas: "Entrevista en profundidad (abierta o semiestructurada) y grupos focales.",
+      instrumentos: "Guía de entrevista fenomenológica, grabaciones de audio/video y notas de campo."
+    },
+    etno: {
+      title: "Método Etnográfico",
+      proposito: "Interpretar patrones culturales, normas, valores y prácticas sociales en un grupo natural o virtual.",
+      tecnicas: "Observación participante, diario de campo y análisis documental.",
+      instrumentos: "Guía de observación etnográfica, bitácora digital y registros de interacción en foros."
+    },
+    caso: {
+      title: "Estudio de Caso",
+      proposito: "Analizar intensivamente una unidad delimitada (aula, programa o institución) en su contexto real.",
+      tecnicas: "Entrevista semiestructurada, observación directa y análisis documental.",
+      instrumentos: "Matriz de triangulación de fuentes, guías de entrevista y fichas documentales."
+    },
+    teoria: {
+      title: "Teoría Fundamentada",
+      proposito: "Construir una teoría explicativa directamente a partir de los datos empíricos mediante comparación constante.",
+      tecnicas: "Entrevista en profundidad, grupos focales y análisis de memorandos.",
+      instrumentos: "Guía de muestreo teórico, matriz de codificación (abierta, axial y selectiva)."
+    },
+    accion: {
+      title: "Investigación-Acción",
+      proposito: "Resolver problemas prácticos y transformar la praxis educativa mediante ciclos colaborativos de reflexión.",
+      tecnicas: "Diario de campo, observación participante y grupos focales.",
+      instrumentos: "Plan de acción cíclico, diario reflexivo del docente y registros de retroalimentación."
+    }
+  };
+
+  function openModal(key) {
+    const item = modalData[key];
+    if (!item) return;
+    document.getElementById('modalTag').innerText = item.tag;
+    document.getElementById('modalTitle').innerText = item.title;
+    document.getElementById('modalBody').innerHTML = item.body;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+
+  function closeModalOnBg(e) {
+    if (e.target.id === 'modalOverlay') closeModal();
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    document.getElementById('btn-' + tabId).classList.add('active');
+  }
+
+  function showRelation(key, btn) {
+    document.querySelectorAll('.matrix-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const r = relations[key];
+    document.getElementById('relation-display').innerHTML = `
+      <h3 style="color: var(--primary); margin-bottom: 8px;">${r.title}</h3>
+      <p style="margin-bottom: 6px;"><strong>Propósito Investigativo:</strong> ${r.proposito}</p>
+      <p style="margin-bottom: 6px;"><strong>Técnicas Principales:</strong> ${r.tecnicas}</p>
+      <p><strong>Instrumentos Sugeridos:</strong> ${r.instrumentos}</p>
+    `;
+  }
+
+  function checkAnswer(btn, isCorrect, fbId) {
+    const fb = document.getElementById(fbId);
+    if (isCorrect) {
+      fb.className = "feedback correct";
+      fb.innerHTML = "✅ <strong>¡Excelente criterio metodológico!</strong> La elección guarda total coherencia entre el propósito investigativo, el método cualitativo y las técnicas seleccionadas.";
+    } else {
+      fb.className = "feedback incorrect";
+      fb.innerHTML = "❌ <strong>Revisa el enfoque:</strong> Recuerda alinear el objetivo del caso (experiencia subjetiva vs. transformación práctica) con el método correspondiente.";
+    }
+  }
+</script>
+</body>
+</html>
